@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Remote Human CLI</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <div class="app-shell">
+        <header class="hero panel">
+            <div>
+                <p class="eyebrow">Remote Human CLI</p>
+                <h1>Human-in-the-loop dashboard</h1>
+                <p class="lede">
+                    Messages sent from the terminal appear here. Reply in Markdown and the waiting CLI command receives
+                    your response.
+                </p>
+            </div>
+            <div class="status-card">
+                <div class="status-row">
+                    <span>Connection</span>
+                    <strong id="connection-status">Connecting</strong>
+                </div>
+                <div class="status-row">
+                    <span>Local</span>
+                    <a id="local-url" href="/">/</a>
+                </div>
+                <div class="status-row status-row--stacked">
+                    <span>LAN</span>
+                    <div id="lan-urls" class="url-list"></div>
+                </div>
+                <div class="status-row status-row--stacked">
+                    <span>Notifications</span>
+                    <div class="notification-controls">
+                        <strong id="notification-status" data-tone="idle">Checking</strong>
+                        <button id="notification-button" class="ghost-button" type="button">Enable
+                            notifications</button>
+                        <p id="notification-hint" class="status-note muted-text">
+                            Notify when a new assistant message arrives while this tab is not focused.
+                        </p>
+                    </div>
+                </div>
+                <button id="reset-button" class="ghost-button" type="button">Clear transcript</button>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="panel transcript-panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="section-label">Transcript</p>
+                        <h2>Paired exchanges</h2>
+                    </div>
+                    <div id="message-count" class="meta-pill">0 exchanges</div>
+                </div>
+                <div id="messages" class="messages"></div>
+            </section>
+
+            <aside class="sidebar">
+                <section class="panel pending-panel">
+                    <div class="panel-header">
+                        <div>
+                            <p class="section-label">Action</p>
+                            <h2>Pending replies</h2>
+                        </div>
+                        <div id="pending-count" class="meta-pill meta-pill--accent">0 waiting</div>
+                    </div>
+                    <div id="pending-list" class="pending-list"></div>
+                </section>
+
+                <section class="panel tip-panel">
+                    <p class="section-label">Markdown</p>
+                    <h2>Rich text supported</h2>
+                    <p>
+                        Headings, lists, tables, code blocks, links, blockquotes, and task lists render as formatted
+                        content.
+                    </p>
+                </section>
+            </aside>
+        </main>
+    </div>
+
+    <template id="empty-transcript-template">
+        <div class="empty-state">
+            <h3>No messages yet</h3>
+            <p>Each assistant prompt appears here with its paired human reply slot, so every turn stays visually
+                grouped.</p>
+        </div>
+    </template>
+
+    <template id="empty-pending-template">
+        <div class="empty-state empty-state--compact">
+            <h3>Nothing waiting</h3>
+            <p>The next terminal prompt that needs a human response will appear here.</p>
+        </div>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+</body>
+
+</html>

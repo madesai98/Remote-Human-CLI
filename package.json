@@ -1,0 +1,21 @@
+{
+    "name": "remote-human-cli",
+    "version": "0.1.0",
+    "description": "Local-network web chat bridge for terminal agents",
+    "type": "module",
+    "bin": {
+        "remote-human-cli": "./src/cli.js"
+    },
+    "scripts": {
+        "start": "node ./src/server-runner.js",
+        "test": "node --test"
+    },
+    "engines": {
+        "node": ">=18.18.0"
+    },
+    "dependencies": {
+        "express": "^4.21.2",
+        "marked": "^12.0.2",
+        "sanitize-html": "^2.13.1"
+    }
+}
